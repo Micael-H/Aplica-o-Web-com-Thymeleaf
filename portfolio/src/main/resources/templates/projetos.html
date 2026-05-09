@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${nome} + ' | Projetos'">Projetos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-logo">
+        <span class="logo-bracket">{</span>
+        <a th:href="@{/}" th:text="${nome}">Dev</a>
+        <span class="logo-bracket">}</span>
+    </div>
+    <ul class="nav-links">
+        <li><a th:href="@{/}" class="nav-link">Início</a></li>
+        <li><a th:href="@{/sobre}" class="nav-link">Sobre</a></li>
+        <li><a th:href="@{/projetos}" class="nav-link active">Projetos</a></li>
+    </ul>
+</nav>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="section-number">03</span>
+        <h1>Meus Projetos</h1>
+        <p>Uma seleção dos trabalhos que desenvolvi</p>
+    </div>
+</section>
+
+<section class="section projetos-section">
+    <div class="container">
+        <div class="projetos-grid">
+            <div class="projeto-card" th:each="projeto, stat : ${projetos}">
+                <div class="card-index" th:text="'0' + ${stat.count}">01</div>
+                <div class="card-icone" th:text="${projeto.icone}">📦</div>
+                <h3 class="card-titulo" th:text="${projeto.titulo}">Título</h3>
+                <p class="card-desc" th:text="${projeto.descricao}">Descrição</p>
+                <div class="card-tech" th:text="${projeto.tecnologia}">Tech</div>
+                <a class="card-link" th:href="${projeto.link}">
+                    Ver projeto <span>→</span>
+                </a>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top: 3rem;">
+            <a th:href="@{/}" class="btn btn-ghost">← Voltar ao início</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>Desenvolvido com ❤️ por <strong th:text="${nome}">Dev</strong></p>
+    </div>
+</footer>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

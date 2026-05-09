@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${nome} + ' | Portfolio'">Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-logo">
+        <span class="logo-bracket">{</span>
+        <span th:text="${nome}">Dev</span>
+        <span class="logo-bracket">}</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#inicio" class="nav-link">Início</a></li>
+        <li><a href="#sobre" class="nav-link">Sobre</a></li>
+        <li><a href="#habilidades" class="nav-link">Skills</a></li>
+        <li><a href="#projetos" class="nav-link">Projetos</a></li>
+        <li><a href="#contato" class="nav-link nav-cta">Contato</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+<section class="hero" id="inicio">
+    <div class="hero-bg">
+        <div class="grid-overlay"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+    <div class="hero-content">
+        <p class="hero-tag">👋 Bem-vindo ao meu portfolio</p>
+        <h1 class="hero-title">
+            <span class="hero-name" th:text="${nome}">Seu Nome</span>
+            <span class="hero-role" th:text="${titulo}">Desenvolvedor Full Stack</span>
+        </h1>
+        <p class="hero-desc" th:text="${descricaoCurta}">
+            Apaixonado por transformar ideias em soluções digitais elegantes.
+        </p>
+        <div class="hero-actions">
+            <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+            <a href="#contato" class="btn btn-ghost">Fale Comigo</a>
+        </div>
+        <div class="hero-scroll">
+            <span>scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ SOBRE ════════════════════════════════ -->
+<section class="section sobre-section" id="sobre">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Sobre Mim</h2>
+        </div>
+        <div class="sobre-grid">
+            <div class="sobre-avatar">
+                <div class="avatar-wrapper">
+                    <div class="avatar-placeholder">
+                        <span>👨‍💻</span>
+                    </div>
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-tag">
+                        <span>Open to Work</span>
+                        <span class="dot-pulse"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="sobre-texto">
+                <h3 th:text="'Olá! Sou ' + ${nome}">Olá! Sou Dev</h3>
+                <p>
+                    Sou desenvolvedor com experiência em aplicações web modernas.
+                    Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong>,
+                    apaixonado por tecnologia, design e código limpo.
+                </p>
+                <p>
+                    Acredito que bom software vai além do código que funciona —
+                    ele deve ser legível, testável e fácil de manter.
+                    Estou sempre buscando aprender novas ferramentas e boas práticas.
+                </p>
+                <div class="sobre-stats">
+                    <div class="stat">
+                        <span class="stat-number">4+</span>
+                        <span class="stat-label">Projetos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">2+</span>
+                        <span class="stat-label">Anos estudando</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Vontade de crescer</span>
+                    </div>
+                </div>
+                <a th:href="'mailto:' + ${email}" class="btn btn-primary btn-sm">
+                    📬 Entre em contato
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═════════════════════════════ HABILIDADES ════════════════════════════ -->
+<section class="section skills-section" id="habilidades">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Habilidades</h2>
+        </div>
+        <p class="section-subtitle">Tecnologias que uso no dia a dia</p>
+        <div class="skills-grid">
+            <div class="skill-pill" th:each="skill : ${habilidades}">
+                <span class="skill-dot"></span>
+                <span th:text="${skill}">Skill</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════ PROJETOS ══════════════════════════════ -->
+<section class="section projetos-section" id="projetos">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Projetos</h2>
+        </div>
+        <p class="section-subtitle">Alguns trabalhos que desenvolvi</p>
+        <div class="projetos-grid">
+            <div class="projeto-card" th:each="projeto, stat : ${projetos}">
+                <div class="card-index" th:text="'0' + ${stat.count}">01</div>
+                <div class="card-icone" th:text="${projeto.icone}">📦</div>
+                <h3 class="card-titulo" th:text="${projeto.titulo}">Título</h3>
+                <p class="card-desc" th:text="${projeto.descricao}">Descrição</p>
+                <div class="card-tech" th:text="${projeto.tecnologia}">Tech</div>
+                <a class="card-link" th:href="${projeto.link}">
+                    Ver projeto <span>→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════ CONTATO ═══════════════════════════════ -->
+<section class="section contato-section" id="contato">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">Contato</h2>
+        </div>
+        <div class="contato-wrapper">
+            <div class="contato-info">
+                <h3>Vamos trabalhar juntos?</h3>
+                <p>Estou disponível para projetos freelance, estágios e oportunidades de trabalho. Não hesite em entrar em contato!</p>
+                <ul class="contato-lista">
+                    <li>
+                        <span class="contato-icone">✉️</span>
+                        <a th:href="'mailto:' + ${email}" th:text="${email}">email</a>
+                    </li>
+                    <li>
+                        <span class="contato-icone">💼</span>
+                        <a th:href="${linkedin}" target="_blank">LinkedIn</a>
+                    </li>
+                    <li>
+                        <span class="contato-icone">🐙</span>
+                        <a th:href="${github}" target="_blank">GitHub</a>
+                    </li>
+                </ul>
+            </div>
+            <form class="contato-form" id="contato-form">
+                <div class="form-group">
+                    <label for="nome-input">Nome</label>
+                    <input type="text" id="nome-input" placeholder="Seu nome" required />
+                </div>
+                <div class="form-group">
+                    <label for="email-input">E-mail</label>
+                    <input type="email" id="email-input" placeholder="seu@email.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" rows="4" placeholder="Sua mensagem..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    Enviar Mensagem 🚀
+                </button>
+                <p class="form-success" id="form-success">✅ Mensagem enviada! Responderei em breve.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ═════════════════════════════ FOOTER ═════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <p>
+            <span>Desenvolvido com ❤️ por </span>
+            <strong th:text="${nome}">Seu Nome</strong>
+            <span> · </span>
+            <span th:text="${anoAtual}">2024</span>
+        </p>
+        <p class="footer-stack">Spring Boot · Thymeleaf · HTML · CSS · JavaScript</p>
+    </div>
+</footer>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
